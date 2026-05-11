@@ -1,11 +1,5 @@
-import { RoutePlaceholder } from "@/components/layout/route-placeholder";
+import { LoadingExperience } from "@/components/travel/loading-experience";
 
 export default function LoadingPage() {
-  return (
-    <RoutePlaceholder
-      description="Phase 2 will turn this route into the animated AI travel-agent loading experience."
-      phase="Phase 2 placeholder"
-      title="Agent Search Loading"
-    />
-  );
+  return <LoadingExperience />;
 }

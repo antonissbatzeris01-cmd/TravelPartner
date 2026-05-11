@@ -267,12 +267,50 @@ export const mockTrip: MockTrip = {
 };
 
 export function generateMockTrip(input: TripGenerationInput = defaultTripInput): MockTrip {
+  const destinations =
+    input.destinations.length > 0 ? input.destinations : defaultTripInput.destinations;
+  const primaryDestination = destinations[0] ?? mockTrip.destination.city;
+  const currency = input.budget.currency;
+  const totalEstimate =
+    input.budget.type === "daily"
+      ? input.budget.amount * input.durationDays
+      : input.budget.amount;
+  const dailyEstimate = Math.round(totalEstimate / Math.max(input.durationDays, 1));
+  const route = destinations.map((city, index) => ({
+    city,
+    country: index === 0 ? mockTrip.destination.country : "Mock route stop",
+    days: Math.max(1, Math.round(input.durationDays / destinations.length)),
+    transportToNext:
+      index < destinations.length - 1 ? "Suggested train or short-haul transfer" : undefined,
+    estimatedTransferCost:
+      index < destinations.length - 1 ? `${currency} 35-90` : undefined,
+  }));
+
   return {
     ...mockTrip,
+    id: `guest-${Date.now()}`,
     input,
+    destination: {
+      ...mockTrip.destination,
+      city: primaryDestination,
+      description:
+        destinations.length > 1
+          ? `A mock multi-destination plan connecting ${destinations.join(", ")} with a balanced pace, local food, practical transfers, and budget-aware daily ideas.`
+          : `A mock personalized plan for ${primaryDestination} with practical neighborhoods, food ideas, attractions, and a day-by-day itinerary starter.`,
+    },
+    weatherBudget: {
+      ...mockTrip.weatherBudget,
+      dailyEstimate,
+      totalEstimate,
+      categories: mockTrip.weatherBudget.categories.map((category) => ({
+        ...category,
+        amount: Math.round(totalEstimate * (category.amount / mockTrip.weatherBudget.totalEstimate)),
+      })),
+    },
+    route,
     title:
-      input.destinations.length > 1
-        ? `${input.destinations.join(", ")} Adventure`
-        : `${input.destinations[0] ?? "Your"} TravelPartner Plan`,
+      destinations.length > 1
+        ? `${destinations.join(", ")} Adventure`
+        : `${primaryDestination} TravelPartner Plan`,
   };
 }
