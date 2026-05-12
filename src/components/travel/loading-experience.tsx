@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppShell } from "@/components/layout/app-shell";
-import { getGuestTrip } from "@/lib/mock/guest-trip-storage";
+import { getGuestTrip, markGuestTripReady } from "@/lib/mock/guest-trip-storage";
 
 const loadingSteps = [
   { label: "Searching best travel options...", icon: MapPinned },
@@ -47,6 +47,7 @@ export function LoadingExperience() {
       setActiveStep((current) => Math.min(current + 1, loadingSteps.length - 1));
     }, 750);
     const routeTimer = window.setTimeout(() => {
+      markGuestTripReady();
       router.replace("/trip/preview");
     }, 5_100);
 
@@ -96,8 +97,8 @@ export function LoadingExperience() {
               Building your trip dashboard
             </h1>
             <p className="mt-4 max-w-md text-base leading-7 text-muted-foreground">
-              The mock AI travel agent is assembling a local, API-free plan for{" "}
-              {trip?.destination.city ?? "your destination"}.
+              Your AI travel agent is comparing routes, pacing the itinerary,
+              and preparing a dashboard for {trip?.destination.city ?? "your destination"}.
             </p>
             <div className="mt-8 h-3 w-full overflow-hidden rounded-full bg-white">
               <motion.div

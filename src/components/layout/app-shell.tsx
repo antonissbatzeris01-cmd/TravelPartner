@@ -8,9 +8,9 @@ type AppShellProps = {
 };
 
 const navItems = [
-  { href: "#foundation", label: "Foundation" },
-  { href: "#sections", label: "MVP Sections" },
-  { href: "#mock-data", label: "Mock Data" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/explore", label: "Explore" },
+  { href: "/profile/trips", label: "Saved Trips" },
 ];
 
 export function AppShell({ children }: AppShellProps) {
@@ -29,15 +29,15 @@ export function AppShell({ children }: AppShellProps) {
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
             {navItems.map((item) => (
-              <a className="transition-colors hover:text-foreground" href={item.href} key={item.href}>
+              <Link className="transition-colors hover:text-foreground" href={item.href} key={item.href}>
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           <Button className="hidden gap-2 rounded-full shadow-lg shadow-primary/20 sm:inline-flex">
             <Sparkles className="size-4" aria-hidden="true" />
-            Phase 1
+            Plan a trip
           </Button>
         </div>
       </header>
@@ -46,10 +46,10 @@ export function AppShell({ children }: AppShellProps) {
 
       <footer className="border-t border-white/70 bg-white/70">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <span>TravelPartner foundation: mock data first, APIs later.</span>
+          <span>TravelPartner helps turn travel ideas into clear, editable plans.</span>
           <span className="flex items-center gap-2">
             <Map className="size-4 text-primary" aria-hidden="true" />
-            Built for Supabase + Vercel in later phases.
+            Plan routes, budgets, food, stays, and daily activities.
           </span>
         </div>
       </footer>

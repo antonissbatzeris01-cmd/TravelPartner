@@ -4,10 +4,12 @@ import type { MockTrip, TripGenerationInput } from "@/types/trip";
 
 const GUEST_TRIP_KEY = "travelpartner.guestTrip";
 const GUEST_INPUT_KEY = "travelpartner.guestTripInput";
+const GUEST_TRIP_READY_KEY = "travelpartner.guestTripReady";
 
 export function saveGuestTrip(trip: MockTrip, input: TripGenerationInput) {
   window.localStorage.setItem(GUEST_TRIP_KEY, JSON.stringify(trip));
   window.localStorage.setItem(GUEST_INPUT_KEY, JSON.stringify(input));
+  window.localStorage.setItem(GUEST_TRIP_READY_KEY, "false");
 }
 
 export function getGuestTrip(): MockTrip | null {
@@ -38,4 +40,12 @@ export function getGuestTripInput(): TripGenerationInput | null {
     window.localStorage.removeItem(GUEST_INPUT_KEY);
     return null;
   }
+}
+
+export function markGuestTripReady() {
+  window.localStorage.setItem(GUEST_TRIP_READY_KEY, "true");
+}
+
+export function isGuestTripReady() {
+  return window.localStorage.getItem(GUEST_TRIP_READY_KEY) === "true";
 }

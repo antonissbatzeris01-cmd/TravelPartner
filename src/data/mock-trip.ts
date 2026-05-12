@@ -295,8 +295,8 @@ export function generateMockTrip(input: TripGenerationInput = defaultTripInput):
       city: primaryDestination,
       description:
         destinations.length > 1
-          ? `A mock multi-destination plan connecting ${destinations.join(", ")} with a balanced pace, local food, practical transfers, and budget-aware daily ideas.`
-          : `A mock personalized plan for ${primaryDestination} with practical neighborhoods, food ideas, attractions, and a day-by-day itinerary starter.`,
+          ? `A multi-destination plan connecting ${destinations.join(", ")} with a balanced pace, local food, practical transfers, and budget-aware daily ideas.`
+          : `A personalized plan for ${primaryDestination} with practical neighborhoods, food ideas, attractions, and a day-by-day itinerary starter.`,
     },
     weatherBudget: {
       ...mockTrip.weatherBudget,
